@@ -1,28 +1,77 @@
+<div align="center">
+
+<img src="docs/banner.svg" alt="VALORANT TRACKER PRO — Локальный трекер матчей • Игровой оверлей • Аналитика агентов и карт" width="100%">
+
 # Valorant Tracker Pro
 
-Локальное приложение для отслеживания матчей и статистики в Valorant с игровым оверлеем. Сервер написан на Python, интерфейс — на HTML, CSS и JavaScript. Данные хранятся на компьютере пользователя в SQLite.
+**Вся статистика Valorant в одном приложении — от загрузки карты до разбора каждого раунда.**
+
+<a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python 3.10+"></a>
+<img src="https://img.shields.io/badge/Valorant-FF4655?style=for-the-badge&amp;logo=valorant&amp;logoColor=white" alt="Valorant">
+<img src="https://img.shields.io/badge/Tests-22%20passing-20B486?style=for-the-badge" alt="Tests: 22 passing">
+<a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-Welcome-0F1923?style=for-the-badge" alt="PRs Welcome"></a>
+
+<a href="#возможности">Возможности</a> •
+<a href="#скриншоты">Скриншоты</a> •
+<a href="#быстрый-старт">Быстрый старт</a> •
+<a href="#архитектура-и-структура">Структура проекта</a> •
+<a href="#тесты">Тесты</a> •
+<a href="#совместная-разработка">Совместная разработка</a>
+
+</div>
+
+---
 
 ## Возможности
 
-- Подключение аккаунта через запущенный Riot Client в Windows или через ключ HenrikDev API.
-- История матчей, статистика по агентам, картам и оружию, изменение ранга и учёт игровых сессий.
-- Профиль игрока: любимые агенты, сильные стороны и диаграмма навыков.
-- Просмотр статистики союзников и соперников.
-- Разбор матчей по раундам, заметки и рекомендации после победы или поражения.
-- Внешний оверлей Windows, открываемый горячими клавишами **Shift+Tab**, **Alt+O** или **F8**. Показывает статистику игроков при загрузке карты, данные во время матча и итоги игры. Используйте режим игры «оконный без рамки».
-- Демонстрационный режим для знакомства с приложением без подключения аккаунта.
+| | Что умеет приложение |
+| :--- | :--- |
+| 📊 **Дашборд и профиль** | История матчей, K/D, ACS, процент попаданий в голову, изменение ранга, игровые сессии и диаграмма навыков. |
+| 🎯 **Прозрачный игровой оверлей** | Открывается по **Shift+Tab**, **Alt+O** или **F8**. Показывает статистику союзников и соперников при загрузке карты, данные во время матча и итоги игры. |
+| 🔍 **Разбор матчей** | Анализ по раундам, сильные стороны и зоны роста, рекомендации после игры, заметки и просмотр локальных записей. |
+| 🗺️ **Агенты и карты** | Статистика по агентам, картам и оружию: винрейт, урон, точность и результаты в атаке и защите. |
+| 🔒 **Локальное хранение** | Все данные сохраняются в локальной базе SQLite. Оверлей работает как отдельное окно, не внедряется в процесс игры и не вмешивается в Riot Vanguard. |
 
-Оверлей работает как отдельное окно и не внедряется в процесс игры.
+Подключить аккаунт можно через запущенный Riot Client в Windows или с помощью ключа HenrikDev API. Для знакомства с приложением есть **демонстрационный режим**, которому не нужен аккаунт.
 
-## Установка и запуск
+## Скриншоты
+
+> На всех скриншотах показаны демонстрационные данные.
+
+### Дашборд
+
+![Дашборд Valorant Tracker Pro](docs/screenshots/overview.png)
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/screenshots/profile.png"><img src="docs/screenshots/profile.png" alt="Профиль игрока" width="100%"></a><br><b>Профиль игрока</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/review.png"><img src="docs/screenshots/review.png" alt="Разбор матча по раундам" width="100%"></a><br><b>Разбор матчей</b></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/screenshots/agents.png"><img src="docs/screenshots/agents.png" alt="Статистика по агентам" width="100%"></a><br><b>Агенты</b></td>
+    <td width="50%" align="center"><a href="docs/screenshots/maps.png"><img src="docs/screenshots/maps.png" alt="Статистика по картам" width="100%"></a><br><b>Карты</b></td>
+  </tr>
+</table>
+
+## Быстрый старт
 
 Нужен **Python 3.10 или новее**. Полная функциональность, включая подключение к Riot Client и оверлей, рассчитана на Windows. Для отдельного окна приложения и оверлея используется Microsoft Edge.
+
+```bash
+git clone https://github.com/FURFanTom1331FUR/valorant-tracker-pro.git
+cd valorant-tracker-pro
+pip install -r requirements.txt
+python launcher.pyw
+```
+
+В Valorant выберите режим экрана **«оконный без рамки»**, чтобы оверлей отображался поверх игры.
+
+<details>
+<summary><b>Запуск в виртуальном окружении и другие способы запуска</b></summary>
 
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/FURFanTom1331FUR/valorant-tracker-pro.git
-cd valorant-tracker-pro
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe launcher.pyw
@@ -39,14 +88,14 @@ py -m venv .venv
 Linux / macOS — сервер и интерфейс в браузере:
 
 ```bash
-git clone https://github.com/FURFanTom1331FUR/valorant-tracker-pro.git
-cd valorant-tracker-pro
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python server.py
 ```
 
 Откройте адрес, который выведет сервер. По умолчанию это [http://127.0.0.1:18421](http://127.0.0.1:18421). Если порт занят, сервер выберет другой свободный порт.
+
+</details>
 
 При первом запуске создаётся база `data/tracker.db` с демонстрационными данными. Чтобы загрузить свою статистику, откройте **Настройки** и нажмите **«Подключить и синхронизировать»** (Riot Client или Valorant должен быть запущен) либо укажите свой Riot ID, регион и ключ HenrikDev API.
 
@@ -71,44 +120,25 @@ static/overlay.*      страница, стили и логика оверле�
 static/assets/        изображения агентов, карт, рангов и оружия
 static/icons/         иконки интерфейса
 tests/                автоматические тесты unittest
+docs/                 баннер и скриншоты для документации
 ```
 
 ## Тесты
 
-Windows:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Linux / macOS:
-
 ```bash
-.venv/bin/python -m unittest discover -s tests -v
+python -m unittest discover -s tests
 ```
 
-Тесты используют временные базы данных.
+Если зависимости установлены в виртуальное окружение, используйте его интерпретатор: `.\.venv\Scripts\python.exe` в Windows или `.venv/bin/python` в Linux / macOS. Тесты используют временные базы данных.
 
 ## Совместная разработка
 
-1. Сделайте форк репозитория и клонируйте его. Если у вас есть права на запись в основной репозиторий, можно создать ветку прямо в нём.
-2. Создайте отдельную ветку от актуальной `main`:
-   ```bash
-   git checkout main
-   git pull
-   git checkout -b feature/my-change
-   ```
-3. Внесите изменения и запустите тесты.
-4. Проверьте список файлов через `git status`, затем сохраните и отправьте изменения:
-   ```bash
-   git add .
-   git commit -m "Add my change"
-   git push -u origin feature/my-change
-   ```
-5. На GitHub откройте **Pull Request** в ветку `main` репозитория `FURFanTom1331FUR/valorant-tracker-pro`. Опишите, что изменилось и как вы это проверили.
+Исправления и новые идеи приветствуются! Соавторы репозитория, включая [@ITMorison](https://github.com/ITMorison), могут создавать рабочие ветки прямо в нём, остальные — через форк. Предлагайте изменения через **Pull Request** в ветку `main`.
 
-Не добавляйте в коммиты базу данных, API-ключи, токены, cookies и другие личные данные. Папка `data/` и профили браузера исключены через `.gitignore`.
+Подробные шаги — в [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-Проект не связан с Riot Games. Valorant и связанные материалы принадлежат Riot Games.
+<div align="center">
+<sub>Проект не связан с Riot Games. Valorant и связанные материалы принадлежат Riot Games.</sub>
+</div>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valorant Tracker Pro</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/icon.svg" alt="Logo" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title">VALORANT</div>
+          <div class="brand-sub">TRACKER PRO</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-tab="overview"><span class="nav-icon lucide" style="--ic:url('/icons/layout-dashboard.svg')"></span><span>Обзор</span></button>
+        <button class="nav-item" data-tab="profile"><span class="nav-icon lucide" style="--ic:url('/icons/user.svg')"></span><span>Мой профиль</span></button>
+        <button class="nav-item" data-tab="matches"><span class="nav-icon lucide" style="--ic:url('/icons/swords.svg')"></span><span>Матчи</span></button>
+        <button class="nav-item" data-tab="review"><span class="nav-icon lucide" style="--ic:url('/icons/film.svg')"></span><span>Разбор и демки</span></button>
+        <button class="nav-item" data-tab="agents"><span class="nav-icon lucide" style="--ic:url('/icons/users.svg')"></span><span>Агенты</span></button>
+        <button class="nav-item" data-tab="maps"><span class="nav-icon lucide" style="--ic:url('/icons/map.svg')"></span><span>Карты</span></button>
+        <button class="nav-item" data-tab="weapons"><span class="nav-icon lucide" style="--ic:url('/icons/crosshair.svg')"></span><span>Оружие</span></button>
+        <button class="nav-item" data-tab="sessions"><span class="nav-icon lucide" style="--ic:url('/icons/activity.svg')"></span><span>Сессии и Live</span></button>
+        <button class="nav-item" data-tab="overlay"><span class="nav-icon lucide" style="--ic:url('/icons/layout-dashboard.svg')"></span><span>Оверлей</span></button>
+        <button class="nav-item" data-tab="pro"><span class="nav-icon lucide" style="--ic:url('/icons/trophy.svg')"></span><span>Про и Конфиг</span></button>
+        <button class="nav-item" data-tab="settings"><span class="nav-icon lucide" style="--ic:url('/icons/settings.svg')"></span><span>Настройки</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="live-pill" id="live-pill">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="live-label">Valorant не запущен</span>
+        </div>
+        <div class="version-label">v1.2.0 • Безопасно для Vanguard</div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main-wrap">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">Обзор профиля</h1>
+          <span class="sync-meta" id="sync-meta"></span>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="btn-overlay-toggle" title="Показать / скрыть внутриигровой оверлей (Shift+Tab / Alt+O)"><span>Оверлей</span></button>
+          <button class="btn btn-secondary" id="btn-sync"><span class="btn-icon lucide" style="--ic:url('/icons/refresh-cw.svg')"></span><span>Синхронизировать</span></button>
+        </div>
+      </header>
+
+      <!-- Explicit Demo Banner -->
+      <div class="demo-banner hidden" id="demo-banner">
+        <div class="demo-banner-left">
+          <span class="demo-badge">ДЕМО-РЕЖИМ</span>
+          <span>Показаны примерные данные для демонстрации. Нажмите «Подключить аккаунт (1 клик)» — профиль подтянется из запущенного Riot Client без паролей и ключей.</span>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-connect-profile">Подключить аккаунт (1 клик)</button>
+      </div>
+
+      <!-- Content views -->
+      <main class="content" id="content">
+        <!-- OVERVIEW -->
+        <section class="tab-view active" id="tab-overview"></section>
+
+        <!-- MY PROFILE -->
+        <section class="tab-view" id="tab-profile"></section>
+
+        <!-- MATCHES -->
+        <section class="tab-view" id="tab-matches"></section>
+
+        <!-- REVIEW & DEMOS -->
+        <section class="tab-view" id="tab-review"></section>
+
+        <!-- AGENTS -->
+        <section class="tab-view" id="tab-agents"></section>
+
+        <!-- MAPS -->
+        <section class="tab-view" id="tab-maps"></section>
+
+        <!-- WEAPONS -->
+        <section class="tab-view" id="tab-weapons"></section>
+
+        <!-- SESSIONS -->
+        <section class="tab-view" id="tab-sessions"></section>
+
+        <!-- OVERLAY -->
+        <section class="tab-view" id="tab-overlay"></section>
+
+        <!-- PRO & CONFIG -->
+        <section class="tab-view" id="tab-pro"></section>
+
+        <!-- SETTINGS -->
+        <section class="tab-view" id="tab-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Match Detail Modal -->
+  <div class="modal-backdrop hidden" id="match-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modal-title">Скорборд матча</h2>
+          <div class="modal-sub" id="modal-sub"></div>
+        </div>
+        <div class="modal-header-actions">
+          <button class="btn btn-primary btn-sm hidden" id="modal-open-review">Разобрать матч →</button>
+          <button class="modal-close" id="modal-close" title="Закрыть">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Compact Player Scout Popup -->
+  <div class="scout-backdrop hidden" id="scout-modal">
+    <div class="scout-card" id="scout-card">
+      <div class="scout-header">
+        <div class="scout-head-left" id="scout-head-left"></div>
+        <button class="modal-close" id="scout-close" title="Закрыть">✕</button>
+      </div>
+      <div class="scout-body" id="scout-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/v6.js"></script>
+  <script src="/app.js"></script>
+  <script src="/fx.js"></script>
+</body>
+</html>

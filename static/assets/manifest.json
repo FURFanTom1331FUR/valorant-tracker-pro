@@ -1,0 +1,349 @@
+{
+  "agents": {
+    "gekko": {
+      "name": "Gekko",
+      "role_ru": "Зачинщик"
+    },
+    "fade": {
+      "name": "Fade",
+      "role_ru": "Зачинщик"
+    },
+    "breach": {
+      "name": "Breach",
+      "role_ru": "Зачинщик"
+    },
+    "deadlock": {
+      "name": "Deadlock",
+      "role_ru": "Страж"
+    },
+    "tejo": {
+      "name": "Tejo",
+      "role_ru": "Зачинщик"
+    },
+    "raze": {
+      "name": "Raze",
+      "role_ru": "Дуэлянт"
+    },
+    "chamber": {
+      "name": "Chamber",
+      "role_ru": "Страж"
+    },
+    "kayo": {
+      "name": "KAY/O",
+      "role_ru": "Зачинщик"
+    },
+    "skye": {
+      "name": "Skye",
+      "role_ru": "Зачинщик"
+    },
+    "cypher": {
+      "name": "Cypher",
+      "role_ru": "Страж"
+    },
+    "sova": {
+      "name": "Sova",
+      "role_ru": "Зачинщик"
+    },
+    "miks": {
+      "name": "Miks",
+      "role_ru": "Специалист"
+    },
+    "killjoy": {
+      "name": "Killjoy",
+      "role_ru": "Страж"
+    },
+    "harbor": {
+      "name": "Harbor",
+      "role_ru": "Специалист"
+    },
+    "vyse": {
+      "name": "Vyse",
+      "role_ru": "Страж"
+    },
+    "viper": {
+      "name": "Viper",
+      "role_ru": "Специалист"
+    },
+    "hush": {
+      "name": "Hush",
+      "role_ru": "Дуэлянт"
+    },
+    "phoenix": {
+      "name": "Phoenix",
+      "role_ru": "Дуэлянт"
+    },
+    "veto": {
+      "name": "Veto",
+      "role_ru": "Страж"
+    },
+    "astra": {
+      "name": "Astra",
+      "role_ru": "Специалист"
+    },
+    "brimstone": {
+      "name": "Brimstone",
+      "role_ru": "Специалист"
+    },
+    "iso": {
+      "name": "Iso",
+      "role_ru": "Дуэлянт"
+    },
+    "clove": {
+      "name": "Clove",
+      "role_ru": "Специалист"
+    },
+    "neon": {
+      "name": "Neon",
+      "role_ru": "Дуэлянт"
+    },
+    "yoru": {
+      "name": "Yoru",
+      "role_ru": "Дуэлянт"
+    },
+    "waylay": {
+      "name": "Waylay",
+      "role_ru": "Дуэлянт"
+    },
+    "sage": {
+      "name": "Sage",
+      "role_ru": "Страж"
+    },
+    "reyna": {
+      "name": "Reyna",
+      "role_ru": "Дуэлянт"
+    },
+    "omen": {
+      "name": "Omen",
+      "role_ru": "Специалист"
+    },
+    "jett": {
+      "name": "Jett",
+      "role_ru": "Дуэлянт"
+    }
+  },
+  "maps": {
+    "gauntlet": {
+      "name": "Gauntlet"
+    },
+    "ascent": {
+      "name": "Ascent"
+    },
+    "split": {
+      "name": "Split"
+    },
+    "fracture": {
+      "name": "Fracture"
+    },
+    "bind": {
+      "name": "Bind"
+    },
+    "skirmish_a": {
+      "name": "Skirmish A"
+    },
+    "skirmish_b": {
+      "name": "Skirmish B"
+    },
+    "skirmish_c": {
+      "name": "Skirmish C"
+    },
+    "skirmish_e": {
+      "name": "Skirmish E"
+    },
+    "skirmish_d": {
+      "name": "Skirmish D"
+    },
+    "breeze": {
+      "name": "Breeze"
+    },
+    "district": {
+      "name": "District"
+    },
+    "kasbah": {
+      "name": "Kasbah"
+    },
+    "drift": {
+      "name": "Drift"
+    },
+    "glitch": {
+      "name": "Glitch"
+    },
+    "piazza": {
+      "name": "Piazza"
+    },
+    "abyss": {
+      "name": "Abyss"
+    },
+    "lotus": {
+      "name": "Lotus"
+    },
+    "sunset": {
+      "name": "Sunset"
+    },
+    "basic_training": {
+      "name": "Basic Training"
+    },
+    "pearl": {
+      "name": "Pearl"
+    },
+    "summit": {
+      "name": "Summit"
+    },
+    "icebox": {
+      "name": "Icebox"
+    },
+    "the_range": {
+      "name": "The Range"
+    },
+    "corrode": {
+      "name": "Corrode"
+    },
+    "haven": {
+      "name": "Haven"
+    }
+  },
+  "weapons": {
+    "odin": {
+      "name": "Odin"
+    },
+    "ares": {
+      "name": "Ares"
+    },
+    "vandal": {
+      "name": "Vandal"
+    },
+    "warden": {
+      "name": "Warden"
+    },
+    "bulldog": {
+      "name": "Bulldog"
+    },
+    "phantom": {
+      "name": "Phantom"
+    },
+    "judge": {
+      "name": "Judge"
+    },
+    "bucky": {
+      "name": "Bucky"
+    },
+    "frenzy": {
+      "name": "Frenzy"
+    },
+    "classic": {
+      "name": "Classic"
+    },
+    "bandit": {
+      "name": "Bandit"
+    },
+    "ghost": {
+      "name": "Ghost"
+    },
+    "sheriff": {
+      "name": "Sheriff"
+    },
+    "shorty": {
+      "name": "Shorty"
+    },
+    "operator": {
+      "name": "Operator"
+    },
+    "guardian": {
+      "name": "Guardian"
+    },
+    "outlaw": {
+      "name": "Outlaw"
+    },
+    "marshal": {
+      "name": "Marshal"
+    },
+    "spectre": {
+      "name": "Spectre"
+    },
+    "stinger": {
+      "name": "Stinger"
+    },
+    "melee": {
+      "name": "Melee"
+    }
+  },
+  "ranks": {
+    "0": {
+      "name": "UNRANKED"
+    },
+    "3": {
+      "name": "IRON 1"
+    },
+    "4": {
+      "name": "IRON 2"
+    },
+    "5": {
+      "name": "IRON 3"
+    },
+    "6": {
+      "name": "BRONZE 1"
+    },
+    "7": {
+      "name": "BRONZE 2"
+    },
+    "8": {
+      "name": "BRONZE 3"
+    },
+    "9": {
+      "name": "SILVER 1"
+    },
+    "10": {
+      "name": "SILVER 2"
+    },
+    "11": {
+      "name": "SILVER 3"
+    },
+    "12": {
+      "name": "GOLD 1"
+    },
+    "13": {
+      "name": "GOLD 2"
+    },
+    "14": {
+      "name": "GOLD 3"
+    },
+    "15": {
+      "name": "PLATINUM 1"
+    },
+    "16": {
+      "name": "PLATINUM 2"
+    },
+    "17": {
+      "name": "PLATINUM 3"
+    },
+    "18": {
+      "name": "DIAMOND 1"
+    },
+    "19": {
+      "name": "DIAMOND 2"
+    },
+    "20": {
+      "name": "DIAMOND 3"
+    },
+    "21": {
+      "name": "ASCENDANT 1"
+    },
+    "22": {
+      "name": "ASCENDANT 2"
+    },
+    "23": {
+      "name": "ASCENDANT 3"
+    },
+    "24": {
+      "name": "IMMORTAL 1"
+    },
+    "25": {
+      "name": "IMMORTAL 2"
+    },
+    "26": {
+      "name": "IMMORTAL 3"
+    },
+    "27": {
+      "name": "RADIANT"
+    }
+  }
+}

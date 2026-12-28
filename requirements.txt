@@ -1,0 +1,5 @@
+# HTTPS certificate bundle used when connecting to Riot and loading game assets.
+certifi
+
+# Image processing for generating the application icon and downloading game assets.
+Pillow

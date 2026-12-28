@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ValorantTrackerOverlay</title>
+  <link rel="stylesheet" href="/overlay.css" />
+</head>
+<body>
+  <div class="ov-root" id="ov-root">
+    <div class="ov-toolbar" id="ov-toolbar">
+      <div class="ov-brand">
+        <img src="/icon.svg" alt="V" class="ov-logo" />
+        <span>VALORANT TRACKER</span>
+      </div>
+      <div class="ov-tabs" id="ov-tabs">
+        <button class="ov-tab" data-mode="loading">Загрузка карты</button>
+        <button class="ov-tab" data-mode="agents">Агенты</button>
+        <button class="ov-tab" data-mode="postmatch">После матча</button>
+        <button class="ov-tab" data-mode="hud">HUD</button>
+      </div>
+      <div class="ov-meta">
+        <span class="ov-live-badge" id="ov-live-badge">Загрузка...</span>
+        <span class="ov-kbd-group" id="ov-kbd-group"><kbd>Shift</kbd><kbd>Tab</kbd></span>
+        <button class="ov-close" id="ov-close" title="Скрыть оверлей (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="ov-stage" id="ov-stage"></div>
+  </div>
+  <script src="/overlay.js"></script>
+</body>
+</html>

@@ -15,7 +15,9 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from riot_local_client import (
+    CLIENT_PLATFORM,
     NOT_RUNNING_MSG,
+    REGION_SHARD_MAP,
     RiotLocalClient,
     RiotLocalError,
     agent_name,
@@ -116,6 +118,67 @@ class LockfileAndMappingTests(unittest.TestCase):
         self.assertEqual(map_name("/Game/Maps/Rook/Rook"), "Corrode")
         self.assertEqual(weapon_name("9c82e19d-4575-0200-1a81-3eacf00cf872"), "Vandal")
         self.assertEqual(weapon_name("a03b24d3-4319-996d-0f8c-94bbfba1dfc7"), "Operator")
+        self.assertEqual(REGION_SHARD_MAP["latam"], "na")
+        self.assertEqual(REGION_SHARD_MAP["br"], "na")
+
+    def test_scout_uses_mapped_shard(self):
+        from unittest.mock import patch
+
+        puuid = "01234567-89ab-cdef-0123-456789abcdef"
+        client = RiotLocalClient()
+        client._local_session = lambda _lock: {"access_token": "access", "entitlements": "entitlements"}
+        client._client_version = lambda: "version"
+        pd_calls = []
+
+        def pd_get(shard, path, _session, _version):
+            pd_calls.append((shard, path))
+            return 200, {"LatestCompetitiveUpdate": {"TierAfterUpdate": 14}}
+
+        client._pd_get = pd_get
+        with patch("riot_local_client.read_lockfile", return_value={"port": 1}), patch(
+            "riot_local_client.detect_region_from_log", return_value="latam"
+        ):
+            result = client.scout_player(puuid)
+
+        self.assertIsNotNone(result)
+        self.assertEqual(pd_calls[0][0], "na")
+
+    def test_live_match_uses_mapped_shard_and_platform(self):
+        from unittest.mock import patch
+
+        client = RiotLocalClient(fetcher=lambda *_a, **_k: (404, {}))
+        client._local_session = lambda _lock: {
+            "puuid": "01234567-89ab-cdef-0123-456789abcdef",
+            "access_token": "access",
+            "entitlements": "entitlements",
+        }
+        client._client_version = lambda: "version"
+        glz_calls = []
+        original_glz_get = client._glz_get
+
+        def track_glz_get(region, shard, path, session, version):
+            glz_calls.append((region, shard))
+            return original_glz_get(region, shard, path, session, version)
+
+        client._glz_get = track_glz_get
+        with patch("riot_local_client.read_lockfile", return_value={"port": 1}), patch(
+            "riot_local_client.detect_region_from_log", return_value="br"
+        ), patch(
+            "riot_local_client.refresh_name_maps"
+        ):
+            result = client.get_live_match()
+
+        self.assertFalse(result["in_match"])
+        self.assertEqual(glz_calls[0], ("br", "na"))
+        captured = {}
+
+        def capture_fetcher(_url, headers, **_kwargs):
+            captured.update(headers)
+            return 404, {}
+
+        client.fetcher = capture_fetcher
+        client._glz_get("br", "na", "/test", {"access_token": "a", "entitlements": "e"}, "v")
+        self.assertEqual(captured["X-Riot-ClientPlatform"], CLIENT_PLATFORM)
 
     def test_parse_mmr_and_match(self):
         mmr = parse_pd_mmr({

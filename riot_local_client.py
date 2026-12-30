@@ -36,6 +36,15 @@ CLIENT_PLATFORM = base64.b64encode(
     ).encode("utf-8")
 ).decode("ascii")
 
+REGION_SHARD_MAP = {
+    "eu": "eu",
+    "na": "na",
+    "ap": "ap",
+    "kr": "kr",
+    "latam": "na",
+    "br": "na",
+}
+
 FALLBACK_CLIENT_VERSION = "release-13.11-shipping-8-6022148"
 
 RANKS = {
@@ -581,7 +590,7 @@ class RiotLocalClient:
         headers = {
             "Authorization": "Bearer " + session["access_token"],
             "X-Riot-Entitlements-JWT": session["entitlements"],
-            "X-Riot-ClientPlatform": CLIENT_PLATFORM_B64,
+            "X-Riot-ClientPlatform": CLIENT_PLATFORM,
             "X-Riot-ClientVersion": version,
         }
         return self.fetcher(url, headers=headers, timeout=8)
